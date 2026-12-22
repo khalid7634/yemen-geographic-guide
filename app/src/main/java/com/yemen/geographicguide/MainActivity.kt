@@ -1,4 +1,3 @@
-
 package com.yemen.geographicguide
 
 import android.app.Activity
@@ -95,11 +94,12 @@ class MainActivity : Activity() {
             background = rounded(gold, 12)
         }
 
-        header.addView(stats, LinearLayout.LayoutParams(
-            -1, -2
-        ).apply {
-            topMargin = dp(20)
-        })
+        header.addView(
+            stats,
+            LinearLayout.LayoutParams(-1, -2).apply {
+                topMargin = dp(20)
+            }
+        )
 
         root.addView(header)
 
@@ -117,7 +117,7 @@ class MainActivity : Activity() {
         searchBox = EditText(this).apply {
             hint = "ابحث عن محافظة..."
             textSize = 15f
-            singleLine = true
+            setSingleLine(true)
             setTextColor(dark)
             setHintTextColor(Color.GRAY)
             gravity = Gravity.RIGHT or Gravity.CENTER_VERTICAL
@@ -125,11 +125,12 @@ class MainActivity : Activity() {
             background = rounded(Color.WHITE, 14)
         }
 
-        root.addView(searchBox, LinearLayout.LayoutParams(
-            -1, dp(52)
-        ).apply {
-            setMargins(dp(16), dp(5), dp(16), dp(12))
-        })
+        root.addView(
+            searchBox,
+            LinearLayout.LayoutParams(-1, dp(52)).apply {
+                setMargins(dp(16), dp(5), dp(16), dp(12))
+            }
+        )
 
         val scroll = ScrollView(this)
 
@@ -139,9 +140,11 @@ class MainActivity : Activity() {
         }
 
         scroll.addView(listLayout)
-        root.addView(scroll, LinearLayout.LayoutParams(
-            -1, 0, 1f
-        ))
+
+        root.addView(
+            scroll,
+            LinearLayout.LayoutParams(-1, 0, 1f)
+        )
 
         val footer = TextView(this).apply {
             text = "الجمهورية اليمنية"
@@ -157,14 +160,19 @@ class MainActivity : Activity() {
         setContentView(root)
 
         searchBox.addTextChangedListener(object : TextWatcher {
+
             override fun beforeTextChanged(
-                s: CharSequence?, start: Int,
-                count: Int, after: Int
+                s: CharSequence?,
+                start: Int,
+                count: Int,
+                after: Int
             ) {}
 
             override fun onTextChanged(
-                s: CharSequence?, start: Int,
-                before: Int, count: Int
+                s: CharSequence?,
+                start: Int,
+                before: Int,
+                count: Int
             ) {
                 showGovernorates(s.toString())
             }
@@ -176,6 +184,7 @@ class MainActivity : Activity() {
     }
 
     private fun showGovernorates(query: String) {
+
         listLayout.removeAllViews()
 
         governorates.filter {
@@ -202,9 +211,10 @@ class MainActivity : Activity() {
                 background = rounded(green, 10)
             }
 
-            row.addView(number, LinearLayout.LayoutParams(
-                dp(43), dp(43)
-            ))
+            row.addView(
+                number,
+                LinearLayout.LayoutParams(dp(43), dp(43))
+            )
 
             val nameView = TextView(this).apply {
                 text = name
@@ -215,9 +225,10 @@ class MainActivity : Activity() {
                 setPadding(dp(12), 0, dp(8), 0)
             }
 
-            row.addView(nameView, LinearLayout.LayoutParams(
-                0, -2, 1f
-            ))
+            row.addView(
+                nameView,
+                LinearLayout.LayoutParams(0, -2, 1f)
+            )
 
             val arrow = TextView(this).apply {
                 text = if (expandedGovernorate == name) "⌃" else "⌄"
@@ -229,6 +240,7 @@ class MainActivity : Activity() {
             card.addView(row)
 
             if (expandedGovernorate == name) {
+
                 val info = TextView(this).apply {
                     text = "سيتم عرض المديريات والعُزَل والقرى التابعة لهذه المحافظة بعد استكمال قاعدة البيانات الموثقة."
                     textSize = 13f
@@ -236,24 +248,31 @@ class MainActivity : Activity() {
                     gravity = Gravity.RIGHT
                     setPadding(0, dp(15), 0, dp(5))
                 }
+
                 card.addView(info)
             }
 
             card.setOnClickListener {
                 expandedGovernorate =
                     if (expandedGovernorate == name) null else name
+
                 showGovernorates(searchBox.text.toString())
             }
 
-            listLayout.addView(card, LinearLayout.LayoutParams(
-                -1, -2
-            ).apply {
-                bottomMargin = dp(10)
-            })
+            listLayout.addView(
+                card,
+                LinearLayout.LayoutParams(-1, -2).apply {
+                    bottomMargin = dp(10)
+                }
+            )
         }
     }
 
-    private fun rounded(color: Int, radius: Int): GradientDrawable {
+    private fun rounded(
+        color: Int,
+        radius: Int
+    ): GradientDrawable {
+
         return GradientDrawable().apply {
             setColor(color)
             cornerRadius = dp(radius).toFloat()
