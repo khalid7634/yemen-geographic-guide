@@ -1,3 +1,49 @@
+
 {
-  "governorates": []
+  "version": "1.0",
+  "country": "Yemen",
+  "country_ar": "الجمهورية اليمنية",
+  "governorates": [
+    {
+      "id": 1,
+      "name_ar": "",
+      "name_en": "",
+      "districts": [
+        {
+          "id": 1,
+          "name_ar": "",
+          "name_en": "",
+          "uzaal": [
+            {
+              "id": 1,
+              "name_ar": "",
+              "name_en": "",
+              "villages": [
+                {
+                  "id": 1,
+                  "name_ar": "",
+                  "name_en": "",
+                  "neighborhoods": [
+                    {
+                      "id": 1,
+                      "name_ar": "",
+                      "name_en": "",
+                      "localities": [
+                        {
+                          "id": 1,
+                          "name_ar": "",
+                          "name_en": "",
+                          "settlements": []
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
 }
