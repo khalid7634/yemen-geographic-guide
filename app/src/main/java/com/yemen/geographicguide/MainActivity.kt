@@ -1,3 +1,4 @@
+
 package com.yemen.geographicguide
 
 import android.app.Activity
@@ -34,14 +35,16 @@ class MainActivity : Activity() {
     private lateinit var backButton: TextView
     private lateinit var countView: TextView
 
-    private val navigation = mutableListOf<Pair<String, List<GeoItem>>>()
+    private val navigation =
+        mutableListOf<Pair<String, List<GeoItem>>>()
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
 
         window.statusBarColor = green
         window.navigationBarColor = green
-        window.decorView.layoutDirection = View.LAYOUT_DIRECTION_RTL
+        window.decorView.layoutDirection =
+            View.LAYOUT_DIRECTION_RTL
 
         try {
             governorates = loadDatabase()
@@ -51,6 +54,7 @@ class MainActivity : Activity() {
                 "تعذر قراءة قاعدة البيانات: ${e.message}",
                 Toast.LENGTH_LONG
             ).show()
+
             finish()
             return
         }
@@ -75,6 +79,7 @@ class MainActivity : Activity() {
         return parseItems(array, "districts")
     }
 
+    // قراءة المحافظات والمديريات والعُزَل والقرى
     private fun parseItems(
         array: JSONArray,
         childKey: String
@@ -94,19 +99,27 @@ class MainActivity : Activity() {
 
                 "districts" -> {
                     parseItems(
-                        obj.optJSONArray("districts") ?: JSONArray(),
+                        obj.optJSONArray("districts")
+                            ?: JSONArray(),
                         "uzaal"
                     )
                 }
 
                 "uzaal" -> {
                     parseItems(
-                        obj.optJSONArray("uzaal") ?: JSONArray(),
+                        obj.optJSONArray("uzaal")
+                            ?: JSONArray(),
                         "villages"
                     )
                 }
 
-                "villages" -> emptyList()
+                "villages" -> {
+                    parseItems(
+                        obj.optJSONArray("villages")
+                            ?: JSONArray(),
+                        "none"
+                    )
+                }
 
                 else -> emptyList()
             }
@@ -134,7 +147,12 @@ class MainActivity : Activity() {
 
         val header = LinearLayout(this).apply {
             orientation = LinearLayout.VERTICAL
-            setPadding(dp(22), dp(24), dp(22), dp(22))
+            setPadding(
+                dp(22),
+                dp(24),
+                dp(22),
+                dp(22)
+            )
             setBackgroundColor(green)
         }
 
@@ -162,7 +180,12 @@ class MainActivity : Activity() {
             textSize = 14f
             setTextColor(Color.WHITE)
             gravity = Gravity.CENTER
-            setPadding(dp(10), dp(12), dp(10), dp(12))
+            setPadding(
+                dp(10),
+                dp(12),
+                dp(10),
+                dp(12)
+            )
             background = rounded(gold, 12)
         }
 
@@ -178,7 +201,12 @@ class MainActivity : Activity() {
         val navigationBar = LinearLayout(this).apply {
             orientation = LinearLayout.HORIZONTAL
             gravity = Gravity.CENTER_VERTICAL
-            setPadding(dp(17), dp(12), dp(17), dp(5))
+            setPadding(
+                dp(17),
+                dp(12),
+                dp(17),
+                dp(5)
+            )
         }
 
         backButton = TextView(this).apply {
@@ -187,7 +215,12 @@ class MainActivity : Activity() {
             setTextColor(green)
             typeface = Typeface.DEFAULT_BOLD
             visibility = View.GONE
-            setPadding(dp(10), dp(8), dp(10), dp(8))
+            setPadding(
+                dp(10),
+                dp(8),
+                dp(10),
+                dp(8)
+            )
 
             setOnClickListener {
                 goBack()
@@ -201,7 +234,8 @@ class MainActivity : Activity() {
             textSize = 18f
             typeface = Typeface.DEFAULT_BOLD
             setTextColor(dark)
-            gravity = Gravity.RIGHT or Gravity.CENTER_VERTICAL
+            gravity = Gravity.RIGHT or
+                Gravity.CENTER_VERTICAL
         }
 
         navigationBar.addView(
@@ -215,7 +249,12 @@ class MainActivity : Activity() {
             textSize = 12f
             setTextColor(Color.GRAY)
             gravity = Gravity.RIGHT
-            setPadding(dp(18), 0, dp(18), dp(10))
+            setPadding(
+                dp(18),
+                0,
+                dp(18),
+                dp(10)
+            )
         }
 
         root.addView(countView)
@@ -226,15 +265,26 @@ class MainActivity : Activity() {
             setSingleLine(true)
             setTextColor(dark)
             setHintTextColor(Color.GRAY)
-            gravity = Gravity.RIGHT or Gravity.CENTER_VERTICAL
-            setPadding(dp(15), 0, dp(15), 0)
+            gravity = Gravity.RIGHT or
+                Gravity.CENTER_VERTICAL
+            setPadding(
+                dp(15),
+                0,
+                dp(15),
+                0
+            )
             background = rounded(Color.WHITE, 14)
         }
 
         root.addView(
             searchBox,
             LinearLayout.LayoutParams(-1, dp(52)).apply {
-                setMargins(dp(16), dp(5), dp(16), dp(12))
+                setMargins(
+                    dp(16),
+                    dp(5),
+                    dp(16),
+                    dp(12)
+                )
             }
         )
 
@@ -242,7 +292,12 @@ class MainActivity : Activity() {
 
         listLayout = LinearLayout(this).apply {
             orientation = LinearLayout.VERTICAL
-            setPadding(dp(15), dp(5), dp(15), dp(20))
+            setPadding(
+                dp(15),
+                dp(5),
+                dp(15),
+                dp(20)
+            )
         }
 
         scroll.addView(listLayout)
@@ -265,26 +320,30 @@ class MainActivity : Activity() {
 
         setContentView(root)
 
-        searchBox.addTextChangedListener(object : TextWatcher {
+        searchBox.addTextChangedListener(
+            object : TextWatcher {
 
-            override fun beforeTextChanged(
-                s: CharSequence?,
-                start: Int,
-                count: Int,
-                after: Int
-            ) {}
+                override fun beforeTextChanged(
+                    s: CharSequence?,
+                    start: Int,
+                    count: Int,
+                    after: Int
+                ) {}
 
-            override fun onTextChanged(
-                s: CharSequence?,
-                start: Int,
-                before: Int,
-                count: Int
-            ) {
-                showItems(s.toString())
+                override fun onTextChanged(
+                    s: CharSequence?,
+                    start: Int,
+                    before: Int,
+                    count: Int
+                ) {
+                    showItems(s.toString())
+                }
+
+                override fun afterTextChanged(
+                    s: Editable?
+                ) {}
             }
-
-            override fun afterTextChanged(s: Editable?) {}
-        })
+        )
     }
 
     private fun showItems(query: String) {
@@ -297,13 +356,22 @@ class MainActivity : Activity() {
         screenTitle.text = current.first
 
         backButton.visibility =
-            if (navigation.size > 1) View.VISIBLE else View.GONE
+            if (navigation.size > 1)
+                View.VISIBLE
+            else
+                View.GONE
 
         countView.text = "عدد العناصر: ${items.size}"
 
         val filtered = items.filter {
-            it.nameAr.contains(query.trim(), ignoreCase = true) ||
-            it.nameEn.contains(query.trim(), ignoreCase = true)
+            it.nameAr.contains(
+                query.trim(),
+                ignoreCase = true
+            ) ||
+            it.nameEn.contains(
+                query.trim(),
+                ignoreCase = true
+            )
         }
 
         if (filtered.isEmpty()) {
@@ -313,7 +381,12 @@ class MainActivity : Activity() {
                 textSize = 15f
                 setTextColor(Color.GRAY)
                 gravity = Gravity.CENTER
-                setPadding(dp(10), dp(35), dp(10), dp(35))
+                setPadding(
+                    dp(10),
+                    dp(35),
+                    dp(10),
+                    dp(35)
+                )
             }
 
             listLayout.addView(empty)
@@ -325,7 +398,12 @@ class MainActivity : Activity() {
             val card = LinearLayout(this).apply {
                 orientation = LinearLayout.VERTICAL
                 background = rounded(Color.WHITE, 16)
-                setPadding(dp(15), dp(16), dp(15), dp(16))
+                setPadding(
+                    dp(15),
+                    dp(16),
+                    dp(15),
+                    dp(16)
+                )
             }
 
             val row = LinearLayout(this).apply {
@@ -344,7 +422,10 @@ class MainActivity : Activity() {
 
             row.addView(
                 number,
-                LinearLayout.LayoutParams(dp(43), dp(43))
+                LinearLayout.LayoutParams(
+                    dp(43),
+                    dp(43)
+                )
             )
 
             val name = TextView(this).apply {
@@ -352,8 +433,14 @@ class MainActivity : Activity() {
                 textSize = 17f
                 typeface = Typeface.DEFAULT_BOLD
                 setTextColor(dark)
-                gravity = Gravity.RIGHT or Gravity.CENTER_VERTICAL
-                setPadding(dp(12), 0, dp(8), 0)
+                gravity = Gravity.RIGHT or
+                    Gravity.CENTER_VERTICAL
+                setPadding(
+                    dp(12),
+                    0,
+                    dp(8),
+                    0
+                )
             }
 
             row.addView(
@@ -362,7 +449,11 @@ class MainActivity : Activity() {
             )
 
             val arrow = TextView(this).apply {
-                text = if (item.children.isNotEmpty()) "⌄" else "•"
+                text = if (item.children.isNotEmpty())
+                    "⌄"
+                else
+                    "•"
+
                 textSize = 23f
                 setTextColor(gold)
             }
@@ -400,6 +491,7 @@ class MainActivity : Activity() {
 
                     searchBox.setText("")
                     showItems("")
+
                 } else {
 
                     Toast.makeText(
@@ -450,6 +542,8 @@ class MainActivity : Activity() {
     }
 
     private fun dp(value: Int): Int {
-        return (value * resources.displayMetrics.density).toInt()
+        return (
+            value * resources.displayMetrics.density
+        ).toInt()
     }
 }
